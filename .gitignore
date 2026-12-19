@@ -15,3 +15,6 @@ frontend/dist/
 
 # Unrelated Vite starter that was already in this folder
 my-app/
+
+# Vercel CLI local state and build output
+.vercel/

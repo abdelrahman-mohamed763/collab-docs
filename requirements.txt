@@ -1,0 +1,9 @@
+# Runtime dependencies. Vercel installs this file for api/index.py;
+# the Dockerfile and local dev (backend/requirements-dev.txt) use it too.
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0
+psycopg[binary]>=3.2
+python-multipart>=0.0.9
+markdown>=3.6
+nh3>=0.2.17

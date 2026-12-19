@@ -16,8 +16,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     DATABASE_URL=sqlite:////app/data/app.db
 
 WORKDIR /app
-COPY backend/requirements.txt backend/requirements.txt
-RUN pip install -r backend/requirements.txt
+COPY requirements.txt requirements.txt
+RUN pip install -r requirements.txt
 
 COPY backend/app backend/app
 # main.py looks for the build at <repo>/frontend/dist, i.e. /app/frontend/dist here.

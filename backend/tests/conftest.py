@@ -1,7 +1,9 @@
 import os
 
-# Must be set before the app is imported so tests never touch the real app.db.
-os.environ["DATABASE_URL"] = "sqlite:///:memory:"
+# Must be set before the app is imported so tests never touch app.db or a real
+# Neon database. Set TEST_DATABASE_URL to run the suite against a throwaway
+# Postgres instead (every test DROPS ALL TABLES, so never point it at real data).
+os.environ["DATABASE_URL"] = os.getenv("TEST_DATABASE_URL", "sqlite:///:memory:")
 os.environ["SEED_DEMO_DOC"] = "0"  # tests start with no documents
 
 import pytest

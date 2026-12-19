@@ -10,9 +10,10 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .auth import get_current_user
-from .database import Base, SessionLocal, engine, get_db
+from .database import get_db
 from .models import Document, Share, User
 from .sanitize import sanitize_html
+from .seed import init_db
 from .schemas import (
     DocumentContentUpdate,
     DocumentCreate,
@@ -31,59 +32,12 @@ FRONTEND_DIST = Path(
 MAX_UPLOAD_BYTES = 1024 * 1024  # 1 MB
 ALLOWED_EXTENSIONS = {".txt", ".md"}
 
-SEED_USERS = [
-    ("Alice", "alice@demo.com"),
-    ("Bob", "bob@demo.com"),
-    ("Carol", "carol@demo.com"),
-]
-
-
-def seed_users(db: Session) -> None:
-    """Create the demo users if they don't exist yet (safe to run on every start)."""
-    for name, email in SEED_USERS:
-        if db.scalar(select(User).where(User.email == email)) is None:
-            db.add(User(name=name, email=email))
-    db.commit()
-
-
-DEMO_DOC_TITLE = "Welcome: try sharing"
-DEMO_DOC_HTML = (
-    "<h1>Welcome to Docs</h1>"
-    "<p>This demo document is owned by <strong>Alice</strong> and shared with "
-    "<strong>Bob</strong>. This demo server resets its data when it restarts, "
-    "so your changes are temporary.</p>"
-    "<h2>Try it</h2>"
-    "<ol>"
-    "<li>As Alice, edit this text and watch it autosave.</li>"
-    "<li>Switch to Bob (top right): it is under <em>Shared with me</em> and he can edit it.</li>"
-    "<li>Switch to Carol: she gets <u>no access</u>.</li>"
-    "<li>As Alice, share it with carol@demo.com and try again.</li>"
-    "</ol>"
-)
-
-
-def seed_demo_document(db: Session) -> None:
-    """Give reviewers a ready-made shared document (Alice -> Bob). Safe to run on every start."""
-    alice = db.scalar(select(User).where(User.email == "alice@demo.com"))
-    bob = db.scalar(select(User).where(User.email == "bob@demo.com"))
-    exists = db.scalar(
-        select(Document).where(Document.owner_id == alice.id, Document.title == DEMO_DOC_TITLE)
-    )
-    if exists is None:
-        doc = Document(title=DEMO_DOC_TITLE, content_html=DEMO_DOC_HTML, owner_id=alice.id)
-        doc.shares.append(Share(user_id=bob.id))
-        db.add(doc)
-        db.commit()
-
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    Base.metadata.create_all(engine)
-    with SessionLocal() as db:
-        seed_users(db)
-        # On by default; tests turn it off so they start with no documents.
-        if os.getenv("SEED_DEMO_DOC", "1") == "1":
-            seed_demo_document(db)
+    # Local uvicorn / Docker. On Vercel, api/index.py also calls init_db() at import,
+    # in case the platform doesn't send ASGI startup events; running it twice is harmless.
+    init_db()
     yield
 
 
