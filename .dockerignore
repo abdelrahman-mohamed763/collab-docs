@@ -1,0 +1,20 @@
+# Local environments and dependencies (rebuilt inside the image)
+**/venv
+**/.venv
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+
+# Local data and secrets
+**/app.db
+**/*.db
+**/.env
+**/.env.*
+
+# Build output (stage 1 rebuilds it) and things the image doesn't need
+frontend/dist
+backend/tests
+my-app
+.git
+.claude
+*.md

@@ -1,0 +1,17 @@
+# Render Blueprint: one free Docker web service that serves both the API and the React app.
+services:
+  - type: web
+    name: collab-docs
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true # redeploy on every push to the connected branch
+    envVars:
+      # The free plan has no persistent disk: this SQLite file is wiped on every
+      # redeploy and restart. The users and the demo document are re-seeded on startup.
+      - key: DATABASE_URL
+        value: sqlite:////app/data/app.db
+      - key: SEED_DEMO_DOC
+        value: "1"

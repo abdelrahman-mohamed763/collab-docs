@@ -1,0 +1,17 @@
+# Python
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+*.db
+
+# Node
+node_modules/
+frontend/dist/
+
+# Secrets
+.env
+.env.*
+
+# Unrelated Vite starter that was already in this folder
+my-app/

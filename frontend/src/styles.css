@@ -1,0 +1,94 @@
+:root {
+  --bg: #f6f7f9;
+  --card: #fff;
+  --border: #dfe3e8;
+  --text: #1f2328;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --accent-dark: #1d4ed8;
+  --error-bg: #fef2f2;
+  --error: #b91c1c;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Card titles only, so H1/H2 inside the editor keep their normal sizes. */
+.card > h2 { font-size: 1.05rem; margin: 0 0 0.75rem; }
+.card > h3 { font-size: 0.9rem; margin: 1rem 0 0.5rem; }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.75rem 1.5rem; background: var(--card); border-bottom: 1px solid var(--border);
+}
+.brand { font-weight: 700; font-size: 1.15rem; color: var(--text); }
+.login { display: flex; gap: 0.5rem; align-items: center; font-size: 0.9rem; color: var(--muted); }
+
+.page { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  padding: 1.25rem; margin-bottom: 1rem;
+}
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+.error {
+  background: var(--error-bg); color: var(--error); border: 1px solid #fecaca;
+  padding: 0.6rem 0.8rem; border-radius: 8px; margin: 0 0 1rem;
+}
+
+button, select, input {
+  font: inherit; border: 1px solid var(--border); border-radius: 8px; background: var(--card);
+}
+button { padding: 0.45rem 0.9rem; cursor: pointer; }
+button:hover:not(:disabled) { background: #f0f2f5; }
+button:disabled { opacity: 0.55; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:hover:not(:disabled) { background: var(--accent-dark); }
+select, input { padding: 0.45rem 0.6rem; }
+
+.actions { display: flex; gap: 0.6rem; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; }
+.doc-list { list-style: none; margin: 0; padding: 0; }
+.doc-list li {
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding: 0.6rem 0; border-top: 1px solid var(--border);
+}
+.doc-list li:first-child { border-top: none; }
+
+.editor-layout { display: grid; gap: 1.25rem; }
+.editor-layout.with-share { grid-template-columns: 1fr 280px; }
+@media (max-width: 800px) { .editor-layout.with-share { grid-template-columns: 1fr; } }
+
+.editor-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem; }
+.editor-header .back { margin-right: auto; }
+.status { font-size: 0.85rem; color: var(--muted); }
+.status.saving, .status.dirty { color: #b45309; }
+.status.error { color: var(--error); }
+
+.title-input {
+  width: 100%; font-size: 1.6rem; font-weight: 600; border: 1px solid transparent;
+  background: transparent; padding: 0.3rem 0.5rem; margin-bottom: 0.5rem;
+}
+.title-input:hover { border-color: var(--border); }
+.title-input:focus { border-color: var(--accent); background: var(--card); outline: none; }
+
+.editor-card { padding: 0; overflow: hidden; }
+.toolbar { display: flex; gap: 0.3rem; padding: 0.5rem; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.toolbar button { padding: 0.3rem 0.6rem; min-width: 2.2rem; font-size: 0.9rem; }
+.toolbar button.active { background: #e0e7ff; border-color: #a5b4fc; }
+.toolbar .b { font-weight: 700; }
+.toolbar .i { font-style: italic; }
+.toolbar .u { text-decoration: underline; }
+
+.editor-content .tiptap { min-height: 420px; padding: 1rem 1.25rem; outline: none; line-height: 1.6; }
+.editor-content .tiptap > :first-child { margin-top: 0; }
+.editor-content blockquote { border-left: 3px solid var(--border); margin-left: 0; padding-left: 1rem; color: var(--muted); }
+
+.share-form { display: flex; gap: 0.5rem; }
+.share-form input { flex: 1; min-width: 0; }
+.share .error { margin-top: 0.75rem; }
+.people { list-style: none; padding: 0; margin: 0; }
+.people li { padding: 0.35rem 0; display: flex; flex-direction: column; }
