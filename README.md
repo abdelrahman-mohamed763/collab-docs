@@ -7,6 +7,8 @@ users it is shared with can open it.
 
 **Live demo:** https://collab-docs-silk.vercel.app/
 
+**Video walkthrough:** https://www.loom.com/share/3adf4c7ef3934bca8e81817d2d738caa
+
 > Everyone using the live demo shares the same data. The first request after a quiet period can
 > take a few seconds while the serverless function and the database wake up.
 

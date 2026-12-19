@@ -1,7 +1,8 @@
 # Submission
 
 **Live URL:** https://collab-docs-silk.vercel.app/
-**Video walkthrough:** see [VIDEO_URL.txt](VIDEO_URL.txt)
+
+**Video walkthrough:** https://www.loom.com/share/3adf4c7ef3934bca8e81817d2d738caa
 
 ## Test accounts
 
